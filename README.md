@@ -36,6 +36,14 @@ S2 C4 validation uses 281 rows in 72 contributing families. Test uses 3,540 rows
 - Plot data allow absolute error 1e-12 with exact structure, missingness and labels. PDF bytes can depend on the local rendering stack. A byte difference produces a review warning in normal mode. Add `--strict-pdf` to the last command to make any PDF difference fatal. The verification used the strict setting as well. Different display stacks can change font binaries and need a manual check.
 - The numerical audit checks the recorded maxima against their original tolerances. The code uses existing interval limits and checks how they were selected. It does not remake bootstrap draws, verify every individual score, fit models or regenerate a reference sample. Use research/README.md for the separately verified DEV workflow and the boundary of the research implementation.
 
-## Availability
+## Availability and licensing
 
-The planned repository location and reuse licences have yet to be provided. This is a review copy. No public deposit, licence grant or institutional approval is represented here.
+This repository accompanies the manuscript submitted to *Results in Engineering*. It provides the scientific implementation, synthetic benchmark results, supplementary numerical tables, verification checks and scripts required to reproduce the publication figures and tables.
+
+The package supports reproduction of the published numerical displays and independent inspection and DEV testing of the scientific implementation. It does not include the complete production execution environment, individual simulated outcomes, fitted model objects or native checkpoint stores.
+
+The software is distributed under the MIT License (see `LICENSE`). The synthetic datasets and numerical results are distributed under the Creative Commons Attribution 4.0 International License (see `LICENSE-DATA`).
+
+## Citation
+
+If you use this software or the accompanying datasets in your research, please cite the associated manuscript and the corresponding version of this repository. Citation metadata are provided in `CITATION.cff`.

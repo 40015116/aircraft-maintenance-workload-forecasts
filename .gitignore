@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+
+# Virtual environments
+.venv/
+venv/
+raf-display-env/
+raf-science/
+
+# Generated outputs
+raf-displays/
+
+# Editors
+.vscode/
+.idea/
+
+# Local environment settings
+.env
+.env.local

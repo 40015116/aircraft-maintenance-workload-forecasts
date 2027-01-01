@@ -1,0 +1,21 @@
+Data and numerical results licence
+
+Copyright (c) 2027 [Copyright holder(s)]
+
+The synthetic datasets, numerical results, design registers and associated data fixtures distributed with this repository are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+This licence applies to the data and numerical content contained in:
+
+- data/
+- checks/
+- research/protocol/
+
+It does not replace the MIT License applicable to the software and associated software documentation.
+
+Users may share and adapt the licensed data for any purpose, provided that appropriate credit is given, a link to the licence is provided and any modifications are indicated.
+
+The full licence text is available at:
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Licence summary:
+https://creativecommons.org/licenses/by/4.0/

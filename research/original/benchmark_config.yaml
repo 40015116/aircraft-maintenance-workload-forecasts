@@ -1,0 +1,229 @@
+# Synthetic aircraft-support benchmark configuration v0.2
+# All values are synthetic. They are not calibrated to any RAF platform.
+
+random_seeds:
+  master_seed: 20260529
+  threshold_seed: 20260601
+
+fleet:
+  n_aircraft: 48
+  n_elements: 6
+  aircraft_per_element: 8
+  n_months: 72
+  train_end_month: 48
+  validation_end_month: 60
+
+simulation:
+  default_simulation_ids: [1]
+  default_scenarios: ["S1", "S2", "S3", "S4"]
+  recommended_methodological_replicates: 100
+
+context_states:
+  labels: ["C1", "C2", "C3", "C4"]
+  descriptors:
+    C1:
+      planned_tempo_median: 0.90
+      environment_mean: 0.20
+      support_dispersion_mean: 0.18
+      nominal_sortie_duration_median: 1.80
+      support_regime_probs: {routine: 0.85, distributed: 0.12, constrained: 0.03}
+    C2:
+      planned_tempo_median: 1.45
+      environment_mean: 0.30
+      support_dispersion_mean: 0.25
+      nominal_sortie_duration_median: 1.20
+      support_regime_probs: {routine: 0.60, distributed: 0.30, constrained: 0.10}
+    C3:
+      planned_tempo_median: 1.00
+      environment_mean: 0.35
+      support_dispersion_mean: 0.72
+      nominal_sortie_duration_median: 1.70
+      support_regime_probs: {routine: 0.35, distributed: 0.45, constrained: 0.20}
+    C4:
+      planned_tempo_median: 1.45
+      environment_mean: 0.72
+      support_dispersion_mean: 0.62
+      nominal_sortie_duration_median: 1.30
+      support_regime_probs: {routine: 0.15, distributed: 0.30, constrained: 0.55}
+
+context_distribution:
+  lognormal_sigma_tempo: 0.18
+  beta_concentration_environment: 10.0
+  beta_concentration_support_dispersion: 10.0
+  lognormal_sigma_sortie_duration: 0.15
+
+scenario_markov:
+  S1:
+    initial_probs: [0.55, 0.20, 0.20, 0.05]
+    transition:
+      - [0.72, 0.14, 0.10, 0.04]
+      - [0.18, 0.60, 0.12, 0.10]
+      - [0.15, 0.10, 0.62, 0.13]
+      - [0.18, 0.12, 0.15, 0.55]
+  S2:
+    early:
+      initial_probs: [0.58, 0.22, 0.18, 0.02]
+      transition:
+        - [0.76, 0.14, 0.09, 0.01]
+        - [0.20, 0.67, 0.10, 0.03]
+        - [0.20, 0.10, 0.67, 0.03]
+        - [0.18, 0.12, 0.10, 0.60]
+    test:
+      starts_at_month: 61
+      transition:
+        - [0.48, 0.14, 0.14, 0.24]
+        - [0.10, 0.48, 0.12, 0.30]
+        - [0.10, 0.10, 0.50, 0.30]
+        - [0.08, 0.07, 0.10, 0.75]
+  S3:
+    early:
+      initial_probs: [0.55, 0.20, 0.20, 0.05]
+      transition:
+        - [0.72, 0.14, 0.10, 0.04]
+        - [0.18, 0.60, 0.12, 0.10]
+        - [0.15, 0.10, 0.62, 0.13]
+        - [0.18, 0.12, 0.15, 0.55]
+    late:
+      starts_at_month: 37
+      transition:
+        - [0.48, 0.24, 0.18, 0.10]
+        - [0.10, 0.60, 0.15, 0.15]
+        - [0.10, 0.14, 0.58, 0.18]
+        - [0.12, 0.14, 0.16, 0.58]
+
+continuous_context:
+  ar_phi: 0.75
+  environment_intercept: -1.10
+  environment_loading: 0.85
+  dispersion_intercept: -1.00
+  dispersion_loading: 0.80
+  tempo_log_median: 1.05
+  tempo_loading_environment: 0.14
+  tempo_loading_dispersion: 0.10
+  tempo_noise_sigma: 0.12
+  sortie_duration_log_median: 1.55
+  sortie_duration_loading_environment: -0.08
+  sortie_duration_loading_dispersion: 0.05
+  sortie_duration_noise_sigma: 0.12
+
+aircraft:
+  initial_age_months_min: 60
+  initial_age_months_max: 180
+  random_effect_count_sigma: 0.20
+  random_effect_labour_sigma: 0.15
+  element_random_effect_count_sigma: 0.10
+  utilisation_multiplier_sigma: 0.10
+
+scheduled_maintenance:
+  interval_months: 12
+  base_days: 4
+  poisson_extra_days_mean: 3
+
+configuration:
+  static_B_fraction: 0.50
+  S3_upgrade_fraction: 0.75
+  S3_upgrade_start_month: 37
+  S3_upgrade_end_month: 52
+
+utilisation:
+  base_monthly_flying_hours: 22.0
+  scheduled_maintenance_fh_decay_per_day: 0.09
+  lognormal_sigma_flying_hours: 0.18
+  min_flying_hours: 2.0
+  max_flying_hours: 65.0
+
+maintenance_count_model:
+  base_events_per_20_fh: 0.50
+  negative_binomial_kappa: 2.5
+  environment_coef: 0.55
+  support_dispersion_coef: 0.50
+  env_disp_interaction_coef: 0.30
+  positive_tempo_coef: 0.20
+  age_coef: 0.18
+  configuration_B_coef: -0.20
+  constrained_regime_coef: 0.18
+  calendar_time_coef: -0.06
+  environment_center: 0.30
+  support_dispersion_center: 0.30
+  age_center_months: 120.0
+  age_scale_months: 60.0
+  calendar_center_month: 36.5
+  calendar_scale_months: 36.0
+
+labour_model:
+  median_labour_hours_per_event: 8.0
+  lognormal_sigma_labour: 0.60
+  environment_coef: 0.45
+  support_dispersion_coef: 0.60
+  constrained_regime_coef: 0.30
+  age_coef: 0.10
+  configuration_B_coef: -0.08
+  environment_center: 0.30
+  support_dispersion_center: 0.30
+  age_center_months: 120.0
+  age_scale_months: 60.0
+
+capacity_threshold:
+  reference_context: "C1"
+  n_reference_element_months: 100000
+  chunk_size: 10000
+  quantile: 0.90
+  multiplier: 1.10
+
+clustering:
+  # Primary leakage-free operating-context archetyping features.
+  # support_regime is deliberately excluded here because v0.3 showed that
+  # this categorical variable dominated the Gower distance and reduced the
+  # archetyping layer to simple regime stratification.
+  permitted_features:
+    - planned_tempo_index
+    - environment_severity
+    - support_dispersion
+    - nominal_sortie_duration
+
+  # Features not used to fit the primary archetypes, but reported in profile
+  # cards to aid interpretation.
+  posthoc_profile_features:
+    - support_regime
+
+  # Secondary sensitivity run only. These are not the primary archetypes.
+  sensitivity_features:
+    - planned_tempo_index
+    - environment_severity
+    - support_dispersion
+    - nominal_sortie_duration
+    - support_regime
+  sensitivity_feature_weights:
+    planned_tempo_index: 1.0
+    environment_severity: 1.0
+    support_dispersion: 1.0
+    nominal_sortie_duration: 1.0
+    support_regime: 0.2
+
+  prohibited_features:
+    # Outcomes and derived outcome-level diagnostics.
+    - unplanned_event_count
+    - corrective_labour_hours
+    - element_corrective_labour_hours
+    - corrective_burden_threshold_exceeded
+
+    # Hidden simulator-verification variables.
+    - true_context_state
+    - aircraft_random_effect_count
+    - aircraft_random_effect_labour
+    - element_random_effect_count
+    - aircraft_utilisation_multiplier
+
+    # Aircraft/fleet confounders to be adjusted for in forecasting models, not used
+    # to define operating-context archetypes.
+    - aircraft_age_months
+    - configuration_block
+    - scheduled_maintenance_days
+    - post_scheduled_maintenance
+
+    # Aircraft-month exposure/realised-utilisation variables. These are allowed as
+    # model exposures or covariates later, but not for operating-element-level
+    # context clustering, because they would duplicate shared context across tails.
+    - flying_hours
+    - sorties
+    - mean_sortie_duration

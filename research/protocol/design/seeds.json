@@ -1,0 +1,87 @@
+{
+  "prefix_ascii": "RIE27P1V1",
+  "prefix_shift_bits": 128,
+  "byte_order": "big",
+  "suffix_uint8": [
+    "domain",
+    "scenario",
+    "id",
+    "role",
+    "policy",
+    "split",
+    "fit",
+    "block_or_n",
+    "k",
+    "start"
+  ],
+  "unused": 0,
+  "domain": {
+    "DEV": 1,
+    "PILOT": 2,
+    "STUDY": 3
+  },
+  "scenario": {
+    "S1": 1,
+    "S2": 2,
+    "S3": 3,
+    "S4": 4
+  },
+  "role": {
+    "context": 1,
+    "roster": 2,
+    "utilisation": 3,
+    "count": 4,
+    "severity": 5,
+    "pit": 6,
+    "medoid": 7,
+    "tree_pair": 8,
+    "resample": 9
+  },
+  "policy": {
+    "I1": 1,
+    "I2": 2
+  },
+  "split": {
+    "F": 1,
+    "A": 2
+  },
+  "fit": {
+    "provisional": 1,
+    "final": 2
+  },
+  "block_or_n": {
+    "full": 0,
+    "deletions": [
+      1,
+      12
+    ],
+    "resample_sizes": [
+      20,
+      40,
+      100
+    ]
+  },
+  "k_inclusive": [
+    2,
+    6
+  ],
+  "start_inclusive": [
+    1,
+    20
+  ],
+  "prng": "numpy PCG64DXSM(SeedSequence(seed))",
+  "tree_random_state": "RandomState(MT19937(SeedSequence(seed)))",
+  "unit_uniform": "((raw_uint64 >> 12) + 0.5) * 2^-52",
+  "offsets_zero_based": {
+    "count": "72*(aircraft-1)+month-1",
+    "severity": "3456*(event-1)+72*(aircraft-1)+month-1",
+    "pit": "72*(element-1)+month-1"
+  },
+  "reserved_unique_seeds": 269108,
+  "reference_only": {
+    "prng": "numpy default_rng PCG64",
+    "seed": 20260601
+  },
+  "example_medoid": "0x5249453237503156310000000000000101010702010204030c",
+  "example_booster": "0x52494532375031563100000000000001010108020101000000"
+}

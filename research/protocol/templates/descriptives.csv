@@ -1,0 +1,1 @@
+scenario,setting,split,phase,mask,level,variable,unit,n_planned,n_eligible,n_families,n_rows,n_empty,n_sparse,n_undefined,n_unresolved,status,reason,estimate,sd,mcse,median,q25,q75,lo95,hi95,boot_defined,p10,p90,min,max

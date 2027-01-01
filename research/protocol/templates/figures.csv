@@ -1,0 +1,8 @@
+figure_id,panel,source_table,filter,x,y,interval,grouping,units,NA_treatment,caption_check
+F1,scenario,primary,ALL test,difference_h,comparison,95 and 98.75,scenario,labour h,explicit unavailable,show zero and negative sign
+F2,S2 shift,descriptives,S2 by phase,phase,C4 fraction,95,phase,fraction,show zero counts,show counts for C4 in each phase
+F3,S2 conditional,intervals,S2 ALL and C4 test,model,coverage width score,95,mask,fraction and h,no dropped sparse cases,paired coverage and width plus score
+F4,sensitivity,effects,first 40 gap changes,difference,setting,95,scenario and contrast,h,show eligible n,change in signed gap
+F5,risk,bins,T0 common eligibility,mean_p,observed_rate,95,method and model,probability,open empty bins,five bins with counts and diagonal
+F6,structure,cluster_phase,I2 F,scenario,ARI,95,stability or recovery,ARI,S4 no recovery glyph,discrete agreement distinct from stability
+F7,probability,bins,raw PIT,bin,fraction,95,scenario and model,fraction,preserve zero counts,equal width deciles

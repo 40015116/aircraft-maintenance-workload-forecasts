@@ -1,0 +1,1 @@
+scenario,id,split,policy,fit,omitted_block,k,candidate_cost,min_size,eligible,silhouette,converged_starts,chosen,fallback,medoid_keys,status,reason

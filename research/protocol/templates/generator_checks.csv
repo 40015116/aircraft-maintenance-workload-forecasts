@@ -1,0 +1,1 @@
+scenario,id,setting,rows,log_direct_sd,log_direct_q10,log_direct_q90,ratio_90_10,cv_q25,cv_median,cv_q75,mean_variance_ratio,all_signal_fraction

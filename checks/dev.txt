@@ -1,0 +1,63 @@
+test_L06_keys_views_and_aircraft_failures (tests.test_generate.TestGenerate.test_L06_keys_views_and_aircraft_failures) ... ok
+test_L07_calendar_lag_and_all_keyed_aggregates (tests.test_generate.TestGenerate.test_L07_calendar_lag_and_all_keyed_aggregates) ... ok
+test_L08_entry_month_and_all_transition_rows (tests.test_generate.TestGenerate.test_L08_entry_month_and_all_transition_rows) ... ok
+test_L11_independent_setting_order_and_pit (tests.test_generate.TestGenerate.test_L11_independent_setting_order_and_pit) ... ok
+test_fixture_interventions_and_uniform_endpoints (tests.test_generate.TestGenerate.test_fixture_interventions_and_uniform_endpoints) ... ok
+test_moments_counts_and_event_prefixes (tests.test_generate.TestGenerate.test_moments_counts_and_event_prefixes) ... ok
+test_all_manufactured_laws (tests.test_laws.LawTests.test_all_manufactured_laws) ... ok
+test_atom_log_underflow (tests.test_laws.LawTests.test_atom_log_underflow) ... ok
+test_disjoint_reference (tests.test_laws.LawTests.test_disjoint_reference) ... ok
+test_fail_closed (tests.test_laws.LawTests.test_fail_closed) ... ok
+test_full_artificial_ledger (tests.test_laws.LawTests.test_full_artificial_ledger) ... ok
+test_hydrated_laws (tests.test_laws.LawTests.test_hydrated_laws) ... ok
+test_parameter_selection_ties_and_empties (tests.test_laws.LawTests.test_parameter_selection_ties_and_empties) ... ok
+test_parameters_point_and_positive (tests.test_laws.LawTests.test_parameters_point_and_positive) ... ok
+test_quantile_near_jump (tests.test_laws.LawTests.test_quantile_near_jump) ... ok
+test_resolve_interval_boundaries (tests.test_laws.LawTests.test_resolve_interval_boundaries) ... ok
+test_ties_and_PIT (tests.test_laws.LawTests.test_ties_and_PIT) ... ok
+test_L01_source_and_forbidden_columns (tests.test_models.TestModels.test_L01_source_and_forbidden_columns) ... ok
+test_L03_no_contemporaneous_observations (tests.test_models.TestModels.test_L03_no_contemporaneous_observations) ... ok
+test_L04_prefix_truncation_at_each_boundary (tests.test_models.TestModels.test_L04_prefix_truncation_at_each_boundary) ... ok
+test_L05_conditional_sorties_inner_and_scenario_scope (tests.test_models.TestModels.test_L05_conditional_sorties_inner_and_scenario_scope) ... ok
+test_L06_invalid_view (tests.test_models.TestModels.test_L06_invalid_view) ... ok
+test_L09_independent_scale_mean_and_weights (tests.test_models.TestModels.test_L09_independent_scale_mean_and_weights) ... ok
+test_L10_edge_structure_and_ties (tests.test_models.TestModels.test_L10_edge_structure_and_ties) ... ok
+test_L11_variant_alone_and_job_order (tests.test_models.TestModels.test_L11_variant_alone_and_job_order) ... ok
+test_L12_recovery_sentinel_and_deletions (tests.test_models.TestModels.test_L12_recovery_sentinel_and_deletions) ... ok
+test_strata_zero_laws_and_no_refit (tests.test_models.TestModels.test_strata_zero_laws_and_no_refit) ... ok
+test_ambiguous_ties_and_matching (tests.test_report.InferenceTests.test_ambiguous_ties_and_matching) ... ok
+test_bootstrap_complete_roster (tests.test_report.InferenceTests.test_bootstrap_complete_roster) ... ok
+test_paired_known_answers (tests.test_report.InferenceTests.test_paired_known_answers) ... ok
+test_precision_and_denominators (tests.test_report.InferenceTests.test_precision_and_denominators) ... ok
+test_reconciliation (tests.test_report.InferenceTests.test_reconciliation) ... ok
+test_recovery (tests.test_report.InferenceTests.test_recovery) ... ok
+test_restricted_support (tests.test_report.InferenceTests.test_restricted_support) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 21.804s
+
+OK
+Verified DEV replay 1
+Verified DEV replay 2
+{
+  "tests": 34,
+  "dev_families": 10,
+  "states": 8892,
+  "schedules": [
+    {
+      "workers": 3,
+      "reverse": false,
+      "checked": 377,
+      "digest": "ff71b72e8bc6d4d597e8b70770a310e570a0d3b2ecb855561687c6feaee5031c"
+    },
+    {
+      "workers": 1,
+      "reverse": true,
+      "checked": 377,
+      "digest": "ff71b72e8bc6d4d597e8b70770a310e570a0d3b2ecb855561687c6feaee5031c"
+    }
+  ],
+  "restart": "partial refused, seal reused, changed dependency refused",
+  "largest_crps_error": 7.389644451905042e-13,
+  "largest_probability_error": 1.2212453270876722e-15
+}

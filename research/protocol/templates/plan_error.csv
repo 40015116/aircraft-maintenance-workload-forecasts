@@ -1,0 +1,1 @@
+scenario,split,phase,mask,field,unit,n_planned,n_eligible,n_families,n_rows,n_empty,n_sparse,n_undefined,n_unresolved,status,reason,mean_error,mae,clip_rate,lo95_error,hi95_error,lo95_mae,hi95_mae

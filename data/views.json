@@ -1,0 +1,348 @@
+{
+  "schema": "RIE27-P1-v1",
+  "default": "deny",
+  "common_identity": [
+    "domain",
+    "scenario",
+    "id",
+    "element",
+    "month"
+  ],
+  "aircraft_key_extra": [
+    "aircraft"
+  ],
+  "world_key_extra": [
+    "setting"
+  ],
+  "forecast_key_extra": [
+    "setting",
+    "split",
+    "policy",
+    "dispersion",
+    "model"
+  ],
+  "immutable_role_metadata": [
+    "issued_through",
+    "source_E_month",
+    "roster_known_through",
+    "view_digest"
+  ],
+  "metadata_as_features": false,
+  "exceptions": [
+    "element in Z and hours fit",
+    "month in Z"
+  ],
+  "dtypes": {
+    "domain": "string",
+    "scenario": "string",
+    "id": "string",
+    "setting": "string",
+    "split": "string",
+    "policy": "string",
+    "dispersion": "string",
+    "model": "string",
+    "view_digest": "string",
+    "R": "string",
+    "C": "string",
+    "element": "int",
+    "month": "int",
+    "aircraft": "int",
+    "issued_through": "int",
+    "source_E_month": "int",
+    "roster_known_through": "int",
+    "S": "int",
+    "N": "int",
+    "event": "int",
+    "P": "float64",
+    "D": "float64",
+    "duration": "float64",
+    "E_lag": "float64",
+    "E": "float64",
+    "avg_age": "float64",
+    "frac_B": "float64",
+    "nominal_days": "float64",
+    "actual_days": "float64",
+    "H": "float64",
+    "h": "float64",
+    "Y": "float64",
+    "p_raw": "float64",
+    "tau": "float64",
+    "rate": "float64",
+    "phi": "float64",
+    "due": "bool",
+    "is_B": "bool",
+    "initial_age": "float64"
+  },
+  "bounds": {
+    "month": [
+      1,
+      72
+    ],
+    "element": [
+      1,
+      6
+    ],
+    "aircraft": [
+      1,
+      48
+    ],
+    "E_lag": [
+      0,
+      1
+    ],
+    "E": [
+      0,
+      1
+    ],
+    "D": [
+      0,
+      1
+    ],
+    "frac_B": [
+      0,
+      1
+    ],
+    "H": [
+      16,
+      520
+    ],
+    "h": [
+      16,
+      520
+    ],
+    "S_min": 8,
+    "P_min_exclusive": 0,
+    "duration_min_exclusive": 0,
+    "Y_min": 0,
+    "nominal_days": [
+      0,
+      7
+    ],
+    "actual_days_min": 0,
+    "R": [
+      "routine",
+      "distributed",
+      "constrained"
+    ]
+  },
+  "views": {
+    "calendar": {
+      "payload": [
+        "due",
+        "is_B",
+        "initial_age"
+      ],
+      "allowed_rows": "aircraft-month, committed at initialisation with initial age in roster",
+      "use": "publish due and roster configuration, never infer from realised days"
+    },
+    "plans": {
+      "payload": [
+        "P",
+        "D",
+        "duration",
+        "R",
+        "avg_age",
+        "frac_B",
+        "nominal_days"
+      ],
+      "allowed_rows": "element-month t, issued_through=t-1, roster_known_through=0",
+      "use": "planned view"
+    },
+    "lag": {
+      "payload": [
+        "E_lag"
+      ],
+      "allowed_rows": "source_E_month=t-1, .5 when t=1",
+      "use": "join previous same-element observation only"
+    },
+    "I2": {
+      "payload": [
+        "P",
+        "D",
+        "duration",
+        "R",
+        "avg_age",
+        "frac_B",
+        "nominal_days",
+        "E_lag"
+      ],
+      "allowed_rows": "available by end t-1",
+      "use": "project by model and use h from hours view"
+    },
+    "I1": {
+      "payload": [
+        "P",
+        "D",
+        "duration",
+        "R",
+        "avg_age",
+        "frac_B",
+        "actual_days",
+        "E",
+        "H"
+      ],
+      "allowed_rows": "target month, no later rows",
+      "use": "conditional view"
+    },
+    "I1_addition": {
+      "payload": [
+        "S"
+      ],
+      "allowed_rows": "target month, I1 M2S and M4S only",
+      "use": "append to conditional rate view"
+    },
+    "hours_inputs": {
+      "payload": [
+        "P",
+        "nominal_days"
+      ],
+      "allowed_rows": "own fit rows then projection rows separately",
+      "use": "log P and nominal_days plus element"
+    },
+    "hours_labels": {
+      "payload": [
+        "H"
+      ],
+      "allowed_rows": "I2 provisional or final training rows only",
+      "use": "log H response, hours component only"
+    },
+    "cluster_I2": {
+      "payload": [
+        "P",
+        "E_lag",
+        "D",
+        "duration"
+      ],
+      "allowed_rows": "own fit rows then projection rows separately",
+      "use": "K from four features"
+    },
+    "cluster_I1": {
+      "payload": [
+        "P",
+        "E",
+        "D",
+        "duration"
+      ],
+      "allowed_rows": "own fit rows then projection rows separately",
+      "use": "K from four features"
+    },
+    "burden_labels": {
+      "payload": [
+        "Y"
+      ],
+      "allowed_rows": "own fitting window only",
+      "use": "rate response or empirical C0"
+    },
+    "dispersion": {
+      "payload": [
+        "Y",
+        "h",
+        "rate"
+      ],
+      "allowed_rows": "inner rows only, after provisional predictions",
+      "use": "Pearson residuals, no further fit inputs"
+    },
+    "iso": {
+      "payload": [
+        "p_raw",
+        "event"
+      ],
+      "allowed_rows": "final training or validation separately, after seal",
+      "use": "isotonic fit at T0"
+    },
+    "evaluation": {
+      "payload": [
+        "Y",
+        "N",
+        "H",
+        "S",
+        "E",
+        "actual_days",
+        "P",
+        "D",
+        "duration",
+        "R",
+        "avg_age",
+        "frac_B",
+        "nominal_days",
+        "E_lag"
+      ],
+      "allowed_rows": "phase specific after predictions sealed",
+      "use": "derive stress, events and realised diagnostics"
+    },
+    "truth": {
+      "payload": [
+        "C"
+      ],
+      "allowed_rows": "S1-S3 only after seal",
+      "use": "recovery, cross-tabs, S2 C4 mask"
+    },
+    "published_law": {
+      "payload": [
+        "h",
+        "rate",
+        "phi"
+      ],
+      "allowed_rows": "after final fit, before evaluation join",
+      "use": "distribution parameters of a positive law"
+    }
+  },
+  "prohibited_in_all_predictor_matrices": [
+    "C",
+    "hidden_drivers",
+    "aircraft_effects",
+    "element_effects",
+    "U",
+    "phase",
+    "upgrade_month",
+    "post_maintenance",
+    "mean_sortie_duration",
+    "Y",
+    "N",
+    "event",
+    "threshold",
+    "latent_id",
+    "row_index",
+    "partition",
+    "seed",
+    "scenario",
+    "id",
+    "setting",
+    "aircraft",
+    "domain"
+  ],
+  "derived": {
+    "Z_I2": [
+      "month",
+      "nominal_days",
+      "avg_age",
+      "frac_B",
+      "element"
+    ],
+    "Z_I1": [
+      "month",
+      "actual_days",
+      "avg_age",
+      "frac_B",
+      "element"
+    ],
+    "X_I2": [
+      "P",
+      "E_lag",
+      "D",
+      "duration"
+    ],
+    "X_I1": [
+      "P",
+      "E",
+      "D",
+      "duration"
+    ],
+    "K": "derived from X of own policy only",
+    "S": "I1_addition only",
+    "h_I2": "hours_inputs fit against hours_labels",
+    "h_I1": "H",
+    "point_law": "tag, location_h",
+    "C0": "tag, ordered final training Y values held separately"
+  }
+}

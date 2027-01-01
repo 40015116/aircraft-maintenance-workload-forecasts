@@ -1,0 +1,1 @@
+scenario,setting,split,policy,dispersion,model,phase,mask,threshold,tau_h,q,multiplier,method,cohort,n_planned,n_eligible,n_families,n_rows,n_empty,n_sparse,n_undefined,n_unresolved,status,reason,n_events,event_rate,mean_probability,calibration_error,brier,brier_skill,lo95_brier,hi95_brier,lo95_skill,hi95_skill

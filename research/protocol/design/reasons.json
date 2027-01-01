@@ -1,0 +1,43 @@
+{
+  "status": [
+    "planned",
+    "valid",
+    "unavailable",
+    "unresolved",
+    "failed"
+  ],
+  "unavailable": {
+    "S4_truth": "no discrete truth",
+    "truth_support": "fewer than two rows or true states",
+    "empty": "no eligible rows",
+    "zero_y": "zero WAPE denominator",
+    "zero_reference": "zero skill or percent reference",
+    "stratum": "fewer than 15 in either inner group",
+    "iso_event": "fewer than ten events",
+    "iso_nonevent": "fewer than ten nonevents",
+    "iso_unique": "fewer than five distinct probabilities",
+    "no_joint": "no jointly eligible families",
+    "insufficient_bootstrap": "fewer than two contributors or 9500 defined draws",
+    "stress_constant": "three constant training coordinates",
+    "empty_bin": "no observations in bin",
+    "outside_scope": "not scheduled for this estimand"
+  },
+  "unresolved": [
+    "boundary_ambiguous",
+    "insufficient_directional_precision"
+  ],
+  "failed": [
+    "schema",
+    "key",
+    "leakage",
+    "identity",
+    "reference_precision",
+    "fit",
+    "clustering",
+    "storage",
+    "time",
+    "unexpected_missing",
+    "other_technical"
+  ],
+  "sparse": "flag for 1-9, never an exclusion"
+}

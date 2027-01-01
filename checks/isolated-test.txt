@@ -1,0 +1,19 @@
+test_complete_rebuild (__main__.Tests.test_complete_rebuild) ... 1324 cells in 20 empirical tables
+Six design tables from the protocol, including 6,280 model jobs and 800 references
+522 source rows for eight figures, including the explicit S4 NA
+PASS  44,600 family differences and all 852 effect summaries across 482 planned contrasts
+PASS  validation and test support, empties, sparse families, calibration, S4 NA and recorded numerical limits
+PASS  26 TeX table bodies, 1,324 empirical cells and 522 inputs for eight plots
+PASS  all table bodies, cell and figure maps and plot coordinates
+PASS  eight vector PDFs match the reference bytes
+ok
+test_integrity (__main__.Tests.test_integrity) ... ok
+test_limits (__main__.Tests.test_limits) ... ok
+test_na_is_not_a_number (__main__.Tests.test_na_is_not_a_number) ... ok
+test_non_overwrite (__main__.Tests.test_non_overwrite) ... ok
+test_reordered_or_missing_series (__main__.Tests.test_reordered_or_missing_series) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 12.476s
+
+OK

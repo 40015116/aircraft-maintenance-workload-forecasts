@@ -1,0 +1,1 @@
+contrast,tier,scenario,mask,loss,unit,scale,n_planned,n_eligible,n_families,n_rows,n_empty,n_sparse,n_undefined,n_unresolved,status,reason,estimate,sd,mcse,median,q25,q75,lo95,hi95,boot_defined,lo98_75,hi98_75,wins,losses,ties,ambiguous,win_fraction,win_min,win_max,wilson_low,wilson_high

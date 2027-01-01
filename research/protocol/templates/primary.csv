@@ -1,0 +1,5 @@
+contrast,scenario,comparison,n_planned,n_contributing,test_rows,difference_h,mcse_h,lower95_h,upper95_h,lower98_75_h,upper98_75_h,relative_pct,strict_wins,losses,ties,unresolved,wilson_low,wilson_high,status
+S1_I2_M2_M1_ALL,S1,M2 minus M1,100,,,,,,,,,,,,,,,,planned
+S1_I2_M3_M2_ALL,S1,M3 minus M2,100,,,,,,,,,,,,,,,,planned
+S2_I2_M2_M1_ALL,S2,M2 minus M1,100,,,,,,,,,,,,,,,,planned
+S2_I2_M3_M2_ALL,S2,M3 minus M2,100,,,,,,,,,,,,,,,,planned

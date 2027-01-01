@@ -1,0 +1,1 @@
+scenario,setting,split,policy,dispersion,model,phase,mask,threshold,method,cohort,diagnostic,bin,left,right,n_planned,n_eligible,n_families,n_rows,n_empty,n_sparse,n_undefined,n_unresolved,status,reason,mean_p,observed_rate,lo95_p,hi95_p,lo95_observed,hi95_observed,boot_defined

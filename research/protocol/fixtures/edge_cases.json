@@ -1,0 +1,302 @@
+{
+  "intervention_inputs": {
+    "E": 0.72,
+    "D": 0.62,
+    "P": 1.45,
+    "R": "constrained",
+    "H_aircraft": 20,
+    "A_months": 150,
+    "t": 41,
+    "B": 1,
+    "all_log_random_effects": 0,
+    "T_star": 0.125
+  },
+  "threshold_boundary": {
+    "tau": 65.394183085848,
+    "Y": [
+      65.39418308584798,
+      65.394183085848,
+      65.39418308584801
+    ],
+    "expected": [
+      0,
+      0,
+      1
+    ]
+  },
+  "point_laws": [
+    {
+      "c": 0,
+      "y": 2,
+      "cdf": 1,
+      "q": [
+        0,
+        0,
+        0
+      ],
+      "crps": 2,
+      "p_gt_0": 0
+    },
+    {
+      "c": 4,
+      "y": 4,
+      "cdf": 1,
+      "F_left": 0,
+      "q": [
+        4,
+        4,
+        4
+      ],
+      "crps": 0,
+      "p_gt_4": 0
+    }
+  ],
+  "jump_equality": {
+    "a_symbolic": "log(2)",
+    "b": 3,
+    "q": 0.5,
+    "Q": 0,
+    "left": 0,
+    "right": 0.5,
+    "compare": "mathematical equality before rounding"
+  },
+  "empirical": {
+    "train": [
+      0,
+      0,
+      2,
+      6
+    ],
+    "y": 2,
+    "q": [
+      0,
+      0,
+      6
+    ],
+    "cdf": 0.75,
+    "F_left": 0.5,
+    "pit_u": 0.25,
+    "pit": 0.5625,
+    "tail_gt_2": 0.25,
+    "crps": 0.75
+  },
+  "metric": {
+    "y": [
+      0,
+      2,
+      8
+    ],
+    "means": [
+      1,
+      4,
+      7
+    ],
+    "medians": [
+      0,
+      3,
+      6
+    ],
+    "lo": [
+      0,
+      1,
+      2
+    ],
+    "hi": [
+      1,
+      4,
+      7
+    ],
+    "tau": 2,
+    "p": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "expected": {
+      "bias": 0.6666666666666666,
+      "mae": 1,
+      "wape_pct": 30,
+      "coverage": 0.6666666666666666,
+      "width": 3,
+      "interval_score": 6.333333333333333,
+      "prevalence": 0.3333333333333333,
+      "brier": 0.09,
+      "calibration_error": 0.16666666666666666
+    }
+  },
+  "pairs": {
+    "A": [
+      2,
+      10,
+      4
+    ],
+    "B": [
+      4,
+      8,
+      4
+    ],
+    "eligible_rows": [
+      2,
+      1,
+      8
+    ],
+    "expected": {
+      "absolute": [
+        -2,
+        2,
+        0
+      ],
+      "relative_pct": [
+        -50,
+        25,
+        0
+      ],
+      "mean_relative_pct": -8.333333333333334,
+      "mean_diff": 0,
+      "mcse": 1.1547005383792517,
+      "wins_losses_ties": [
+        1,
+        1,
+        1
+      ],
+      "wilson": [
+        0.061491944720396215,
+        0.7923403991979522
+      ]
+    },
+    "toy_resample_zero_based": [
+      2,
+      0,
+      0
+    ],
+    "resampled_mean": -1.3333333333333333
+  },
+  "gap_change": {
+    "losses_ABCD": [
+      8,
+      10,
+      9,
+      10
+    ],
+    "difference": -1,
+    "relative_change_pp": -10
+  },
+  "zero_denominators": {
+    "Y": [
+      0,
+      0
+    ],
+    "medians": [
+      0,
+      1
+    ],
+    "WAPE": null,
+    "reference_loss": 0,
+    "skill": null,
+    "relative_change": null
+  },
+  "reliability": {
+    "p": [
+      0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1
+    ],
+    "bins_1based": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      5
+    ],
+    "counts": [
+      1,
+      1,
+      1,
+      1,
+      2
+    ]
+  },
+  "grouped_reliability": {
+    "family_counts": [
+      1,
+      9
+    ],
+    "family_means": [
+      0.02,
+      0.12
+    ],
+    "expected_weighted": 0.11
+  },
+  "isotonic_counts": {
+    "raw": [
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.9
+    ],
+    "events": [
+      0,
+      3,
+      1,
+      2,
+      4
+    ],
+    "trials": [
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "pred_at_knots": [
+      0,
+      0.5,
+      0.5,
+      0.5,
+      1
+    ],
+    "test_p": [
+      0,
+      0.2,
+      0.8,
+      1
+    ],
+    "mapped": [
+      0,
+      0.25,
+      0.75,
+      1
+    ],
+    "eligible": true
+  },
+  "S4": {
+    "true": [
+      "sentinel",
+      "sentinel"
+    ],
+    "assigned": [
+      1,
+      2
+    ],
+    "recovery": null,
+    "reason": "no discrete truth",
+    "stability_against": [
+      2,
+      1
+    ],
+    "stability_ARI": 1
+  },
+  "uniform_words_hex": [
+    "0000000000000000",
+    "ffffffffffffffff"
+  ],
+  "uniform_expected": [
+    1.1102230246251565e-16,
+    0.9999999999999999
+  ]
+}

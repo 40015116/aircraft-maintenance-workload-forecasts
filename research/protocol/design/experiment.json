@@ -1,0 +1,451 @@
+{
+  "protocol": "RIE27-P1-v1",
+  "date": "2026-12-31",
+  "status": "specification_only",
+  "production_authorised": false,
+  "repository": null,
+  "includes_reference_in_job_count": false,
+  "splits": {
+    "F": {
+      "provisional": [
+        1,
+        36
+      ],
+      "inner": [
+        37,
+        48
+      ],
+      "final": [
+        1,
+        48
+      ],
+      "validation": [
+        49,
+        60
+      ],
+      "test": [
+        61,
+        72
+      ]
+    },
+    "A": {
+      "provisional": [
+        1,
+        30
+      ],
+      "inner": [
+        31,
+        42
+      ],
+      "final": [
+        1,
+        42
+      ],
+      "validation": [
+        43,
+        60
+      ],
+      "test": [
+        61,
+        72
+      ]
+    }
+  },
+  "models": {
+    "C0": [],
+    "M0": [
+      "intercept"
+    ],
+    "M1": [
+      "Z"
+    ],
+    "M1R": [
+      "Z",
+      "R"
+    ],
+    "M2": [
+      "Z",
+      "R",
+      "X"
+    ],
+    "M3": [
+      "Z",
+      "R",
+      "K"
+    ],
+    "M4": [
+      "Z",
+      "R",
+      "X",
+      "K"
+    ],
+    "M5": [
+      "Z"
+    ],
+    "M6": [
+      "Z",
+      "R",
+      "X"
+    ],
+    "M2S": [
+      "Z",
+      "R",
+      "X",
+      "S"
+    ],
+    "M4S": [
+      "Z",
+      "R",
+      "X",
+      "K",
+      "S"
+    ]
+  },
+  "job_rules": [
+    {
+      "arm": "main",
+      "scenarios": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "through_id": 100,
+      "setting": "B",
+      "split": "F",
+      "policy": "I2",
+      "scale": "one",
+      "models": [
+        "M0",
+        "M1",
+        "M1R",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ]
+    },
+    {
+      "arm": "conditional",
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "through_id": 100,
+      "setting": "B",
+      "split": "F",
+      "policy": "I1",
+      "scale": "one",
+      "models": [
+        "M0",
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M2S",
+        "M4S"
+      ]
+    },
+    {
+      "arm": "variant",
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "through_id": 40,
+      "setting": "N",
+      "split": "F",
+      "policy": "I2",
+      "scale": "one",
+      "models": [
+        "M1",
+        "M2",
+        "M3"
+      ]
+    },
+    {
+      "arm": "variant",
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "through_id": 40,
+      "setting": "W",
+      "split": "F",
+      "policy": "I2",
+      "scale": "one",
+      "models": [
+        "M1",
+        "M2",
+        "M3"
+      ]
+    },
+    {
+      "arm": "variant",
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "through_id": 40,
+      "setting": "C",
+      "split": "F",
+      "policy": "I2",
+      "scale": "one",
+      "models": [
+        "M1",
+        "M2",
+        "M3"
+      ]
+    },
+    {
+      "arm": "variant",
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "through_id": 40,
+      "setting": "L",
+      "split": "F",
+      "policy": "I2",
+      "scale": "one",
+      "models": [
+        "M1",
+        "M2",
+        "M3"
+      ]
+    },
+    {
+      "arm": "null_conditional",
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "through_id": 40,
+      "setting": "N",
+      "split": "F",
+      "policy": "I1",
+      "scale": "one",
+      "models": [
+        "M1",
+        "M2",
+        "M3"
+      ]
+    },
+    {
+      "arm": "earlier",
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "through_id": 40,
+      "setting": "B",
+      "split": "A",
+      "policy": "I2",
+      "scale": "one",
+      "models": [
+        "M1",
+        "M2",
+        "M3"
+      ]
+    },
+    {
+      "arm": "dispersion",
+      "scenarios": [
+        "S1",
+        "S2"
+      ],
+      "through_id": 40,
+      "setting": "B",
+      "split": "F",
+      "policy": "I2",
+      "scale": "two",
+      "models": [
+        "M1",
+        "M2",
+        "M3"
+      ]
+    }
+  ],
+  "design": {
+    "rate": "Y/h",
+    "case_weight": "h",
+    "standardise": "training unweighted population SD",
+    "categorical": "full one-hot 0/1",
+    "ridge": 0.01,
+    "tweedie_power": 1.5,
+    "mean_link": "log",
+    "average_half_deviance": true,
+    "intercept_penalised": false,
+    "log_hours_ridge": 0.01,
+    "h_bounds": [
+      16,
+      520
+    ],
+    "gradient_inf_max": 1e-07,
+    "fit_max_iter": 3000,
+    "booster": {
+      "loss": "poisson",
+      "max_depth": 2,
+      "max_iter": 80,
+      "learning_rate": 0.05,
+      "min_samples_leaf": 10,
+      "l2_regularization": 10,
+      "max_bins": 64,
+      "early_stopping": false,
+      "max_leaf_nodes": 31,
+      "max_features": 1.0,
+      "categorical_features": null
+    },
+    "min_stratum": 15,
+    "cutoff": "median provisional predicted mean on 72 inner rows, <= low"
+  },
+  "clustering": {
+    "k": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "starts": 20,
+    "max_iter": 100,
+    "min_size": 10,
+    "fallback": 1,
+    "scaling": "training range",
+    "weights": "equal",
+    "clip": false,
+    "stability": {
+      "through_id": 20,
+      "policy": "I2",
+      "setting": "B",
+      "split": "F",
+      "blocks": [
+        [
+          1,
+          4
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          17,
+          20
+        ],
+        [
+          21,
+          24
+        ],
+        [
+          25,
+          28
+        ],
+        [
+          29,
+          32
+        ],
+        [
+          33,
+          36
+        ],
+        [
+          37,
+          40
+        ],
+        [
+          41,
+          44
+        ],
+        [
+          45,
+          48
+        ]
+      ]
+    },
+    "S4_recovery": null,
+    "S4_reason": "no discrete truth"
+  },
+  "analysis": {
+    "phase": "test",
+    "mask": "ALL",
+    "primary_loss": "CRPS_h",
+    "primary_scenarios": [
+      "S1",
+      "S2"
+    ],
+    "primary_comparisons": [
+      "M2-M1",
+      "M3-M2"
+    ],
+    "quantiles": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "sample_quantile_method": "linear",
+    "replicates_bootstrap": 10000,
+    "pointwise_endpoints": [
+      0.025,
+      0.975
+    ],
+    "family_endpoints": [
+      0.00625,
+      0.99375
+    ],
+    "wilson_z": 1.959963984540054,
+    "tie_relative": 1e-08,
+    "stress_cutoff": 0.75,
+    "stress_relation": ">=",
+    "sparse_below": 10,
+    "calibration": {
+      "models": [
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "scope": "B/F/I2/one/T0",
+      "predictors": [
+        "raw_tail"
+      ],
+      "fit_on": [
+        "final",
+        "validation"
+      ],
+      "min_each_class": 10,
+      "min_unique": 5,
+      "bin_edges": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "increasing": true,
+      "out_of_bounds": "clip"
+    }
+  },
+  "numerics": {
+    "max_probability_error": 1e-08,
+    "max_complement_error": 2e-10,
+    "max_crps_error_h": 1e-06,
+    "max_bracket_abs_h": 1e-06,
+    "max_bracket_rel": 1e-08,
+    "max_cdf_residual": 1e-06,
+    "max_bracket_doublings": 64,
+    "max_bisections": 160,
+    "reference_probability": 1e-10,
+    "reference_h": 1e-08,
+    "threshold_reproduction_h": 1e-10
+  }
+}

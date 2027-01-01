@@ -1,0 +1,1 @@
+scenario,id,split,policy,phase,k,n_rows,nearest_mean,nearest_p90,outside_rate,constant_departures,recovery_ari,recovery_reason,stability_ari_mean,stability_ari_min,stability_ari_max,k_reselected_count

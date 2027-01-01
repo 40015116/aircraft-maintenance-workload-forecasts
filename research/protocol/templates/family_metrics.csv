@@ -1,0 +1,1 @@
+job,scenario,id,setting,split,policy,dispersion,model,phase,mask,threshold,method,n_rows,n_events,n_zero,sum_y_h,sum_abs_median_error_h,mean_y_h,bias_h,mae_h,wape_pct,p_zero,zero_rate,crps_h,coverage80,width80_h,interval_score80_h,low_miss,high_miss,p_mean,event_rate,calibration_error,brier,c0_key,c0_crps_h,c0_brier,crps_skill,brier_skill,status,reason

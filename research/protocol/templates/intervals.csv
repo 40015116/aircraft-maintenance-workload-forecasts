@@ -1,0 +1,1 @@
+scenario,setting,split,policy,dispersion,model,phase,mask,n_planned,n_eligible,n_families,n_rows,n_empty,n_sparse,n_undefined,n_unresolved,status,reason,coverage,lo95_cov,hi95_cov,width_h,lo95_width,hi95_width,interval_score_h,lo95_score,hi95_score,low_miss,high_miss
